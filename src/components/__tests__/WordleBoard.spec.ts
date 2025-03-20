@@ -17,7 +17,7 @@ describe('WordleBoard', () => {
     await guessInput.trigger('keydown.enter')
   }
 
-  describe('End of the game messages', () => {
+  describe('게임 메시지', () => {
     test('사용자의 입력이 일치하면 승리 메시지가 표시', async () => {
       await playerSubmitsGuess(wordOfTheDay)
       expect(wrapper.text()).toContain(VICTORY_MESSAGE)

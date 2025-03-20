@@ -82,5 +82,16 @@ describe('WordleBoard', () => {
       await playerSubmitsGuess('123')
       expect(wrapper.find<HTMLInputElement>('input[type=text]').element.value).toEqual('')
     })
+
+    test('사용자 입력중 초점이 항상 유지됨', async () => {
+      document.body.innerHTML = `<div id="app"></div>`
+      wrapper = mount(WordleBoard, {
+        props: { wordOfTheDay },
+        attachTo: '#app',
+      })
+      expect(wrapper.find('input[type=text]').attributes('autofocus')).not.toBeUndefined()
+      await wrapper.find('input[type=text]').trigger('blur')
+      expect(document.activeElement).toBe(wrapper.find('input[type=text]').element)
+    })
   })
 })

@@ -1,11 +1,86 @@
-import { describe, it, expect } from 'vitest'
-
 import { mount } from '@vue/test-utils'
-import HelloWorld from '../HelloWorld.vue'
+import WordleBoard from '@/components/WordleBoard.vue'
+import { DEFEAT_MESSAGE, VICTORY_MESSAGE, WORD_SIZE } from '@/settings'
+import { beforeEach, expect } from 'vitest'
 
-describe('HelloWorld', () => {
-  it('renders properly', () => {
-    const wrapper = mount(HelloWorld, { props: { msg: 'Hello Vitest' } })
-    expect(wrapper.text()).toContain('Hello Vitest')
+describe('WordleBoard', () => {
+  const wordOfTheDay = 'TESTS'
+  let wrapper: ReturnType<typeof mount>
+
+  beforeEach(() => {
+    wrapper = mount(WordleBoard, { props: { wordOfTheDay } })
+  })
+
+  async function playerSubmitsGuess(guess: string) {
+    const guessInput = wrapper.find('input[type=text]')
+    await guessInput.setValue(guess)
+    await guessInput.trigger('keydown.enter')
+  }
+
+  describe('End of the game messages', () => {
+    test('사용자의 입력이 일치하면 승리 메시지가 표시', async () => {
+      await playerSubmitsGuess(wordOfTheDay)
+      expect(wrapper.text()).toContain(VICTORY_MESSAGE)
+    })
+
+    test('사용자가 잘못된 입력을 하면 패배 메시지가 표시', async () => {
+      await playerSubmitsGuess('WRONG')
+      expect(wrapper.text()).toContain(DEFEAT_MESSAGE)
+    })
+
+    test('사용자가 아직 입력을 하지 않은 경우 게임 종료 메시지가 표시되지 않음', async () => {
+      expect(wrapper.text()).not.toContain(VICTORY_MESSAGE)
+      expect(wrapper.text()).not.toContain(DEFEAT_MESSAGE)
+    })
+  })
+
+  describe('단어를 정의하는 규칙', () => {
+    beforeEach(() => {
+      console.warn = vi.fn()
+    })
+
+    test.each([
+      { wordOfTheDay: 'FLY', reason: '단어는 5자 이상이어야 함' },
+      { wordOfTheDay: 'tests', reason: '단어는 모두 대문자로 입력해야 함' },
+      { wordOfTheDay: 'QWERT', reason: '단어는 리스트에 포함되어야 함' },
+    ])('$wordOfTheDay는 $reason으로 유효하지 않으므로 경고가 발생', async ({ wordOfTheDay }) => {
+      mount(WordleBoard, { props: { wordOfTheDay } })
+      expect(console.warn).toHaveBeenCalled()
+    })
+
+    test('포함된 영어 단어인 경우는 경고가 표시되지 않음', async () => {
+      mount(WordleBoard, { props: { wordOfTheDay: 'TESTS' } })
+      expect(console.warn).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('사용자 입력', () => {
+    test(`사용자 입력은 ${WORD_SIZE} 글자를 넘지 못 함`, async () => {
+      await playerSubmitsGuess(wordOfTheDay + 'EXTRA')
+      expect(wrapper.text()).toContain(VICTORY_MESSAGE)
+    })
+
+    test('사용자 입력은 단어 리스트에 포함되어 있어야 함', async () => {
+      await playerSubmitsGuess('QWERT')
+      expect(wrapper.text()).not.toContain(VICTORY_MESSAGE)
+      expect(wrapper.text()).not.toContain(DEFEAT_MESSAGE)
+    })
+
+    test('사용자 입력은 대소문자를 가리지 않음', async () => {
+      await playerSubmitsGuess(wordOfTheDay.toLowerCase())
+      expect(wrapper.text()).toContain(VICTORY_MESSAGE)
+    })
+
+    test('사용자 입력은 문자만 허용됨', async () => {
+      await playerSubmitsGuess('H3!RT')
+      expect(wrapper.find<HTMLInputElement>('input[type=text]').element.value).toEqual('HRT')
+    })
+
+    test('사용자 입력중 문자가 아닌 경우 화면에 출력되지 않음', async () => {
+      await playerSubmitsGuess('1')
+      await playerSubmitsGuess('12')
+      await playerSubmitsGuess('123')
+      expect(wrapper.find<HTMLInputElement>('input[type=text]').element.value).toEqual('')
+    })
   })
 })

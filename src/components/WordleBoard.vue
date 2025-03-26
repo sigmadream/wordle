@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { DEFEAT_MESSAGE, MAX_COUNT, VICTORY_MESSAGE } from '@/settings'
 import englishWords from '@/englishWords.json'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import GuessInput from '@/components/GuessInput.vue'
 
-defineProps({
+const props = defineProps({
   wordOfTheDay: {
     type: String,
     required: true,
@@ -13,6 +13,12 @@ defineProps({
 })
 
 const guessesSubmitted = ref<string[]>([])
+
+const isGameOver = computed(
+  () =>
+    guessesSubmitted.value.length === MAX_COUNT ||
+    guessesSubmitted.value.includes(props.wordOfTheDay),
+)
 </script>
 
 <template>
@@ -20,7 +26,7 @@ const guessesSubmitted = ref<string[]>([])
     <guess-input @guess-submitted="(guess) => guessesSubmitted.push(guess)" />
     <p
       class="end-of-game-message"
-      v-if="guessesSubmitted.length === MAX_COUNT || guessesSubmitted.includes(wordOfTheDay)"
+      v-if="isGameOver"
       v-text="guessesSubmitted.includes(wordOfTheDay) ? VICTORY_MESSAGE : DEFEAT_MESSAGE"
     />
   </main>

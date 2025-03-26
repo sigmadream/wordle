@@ -103,6 +103,7 @@ $maxWordSize: 5;
   49% {
     background-color: var(--front-color);
   }
+
   50% {
     transform: rotateY(-90deg);
     background-color: var(--back-color);

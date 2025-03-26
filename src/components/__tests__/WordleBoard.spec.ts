@@ -11,7 +11,15 @@ describe('WordleBoard', () => {
     wrapper = mount(WordleBoard, { props: { wordOfTheDay } })
   })
 
-  async function playerSubmitsGuess(guess: string) {
+  async function playerTypesGuess(guess: string) {
+    await wrapper.find('input[type=text]').setValue(guess)
+  }
+
+  async function playerPressesEnter() {
+    await wrapper.find('input[type=text]').trigger('keydown.enter')
+  }
+
+  async function playerTypesAndSubmitsGuess(guess: string) {
     const guessInput = wrapper.find('input[type=text]')
     await guessInput.setValue(guess)
     await guessInput.trigger('keydown.enter')
@@ -28,7 +36,7 @@ describe('WordleBoard', () => {
       ({ numberOfGuesses, shouldSeeTheDefeatMessage }) => {
         test(`${numberOfGuesses} 입력, ${shouldSeeTheDefeatMessage ? '' : 'not'}`, async () => {
           for (let i = 0; i < numberOfGuesses; i++) {
-            await playerSubmitsGuess('WRONG')
+            await playerTypesAndSubmitsGuess('WRONG')
           }
           if (shouldSeeTheDefeatMessage) {
             expect(wrapper.text()).toContain(DEFEAT_MESSAGE)
@@ -40,7 +48,7 @@ describe('WordleBoard', () => {
     )
 
     test('사용자의 입력이 일치하면 승리 메시지가 표시', async () => {
-      await playerSubmitsGuess(wordOfTheDay)
+      await playerTypesAndSubmitsGuess(wordOfTheDay)
       expect(wrapper.text()).toContain(VICTORY_MESSAGE)
     })
 
@@ -72,35 +80,35 @@ describe('WordleBoard', () => {
 
   describe('사용자 입력', () => {
     test('입력 후 초기화', async () => {
-      await playerSubmitsGuess('WRONG')
+      await playerTypesAndSubmitsGuess('WRONG')
       expect(wrapper.find<HTMLInputElement>('input[type=text]').element.value).toEqual('')
     })
 
     test(`사용자 입력은 ${WORD_SIZE} 글자를 넘지 못 함`, async () => {
-      await playerSubmitsGuess(wordOfTheDay + 'EXTRA')
+      await playerTypesAndSubmitsGuess(wordOfTheDay + 'EXTRA')
       expect(wrapper.text()).toContain(VICTORY_MESSAGE)
     })
 
     test('사용자 입력은 단어 리스트에 포함되어 있어야 함', async () => {
-      await playerSubmitsGuess('QWERT')
+      await playerTypesAndSubmitsGuess('QWERT')
       expect(wrapper.text()).not.toContain(VICTORY_MESSAGE)
       expect(wrapper.text()).not.toContain(DEFEAT_MESSAGE)
     })
 
     test('사용자 입력은 대소문자를 가리지 않음', async () => {
-      await playerSubmitsGuess(wordOfTheDay.toLowerCase())
+      await playerTypesAndSubmitsGuess(wordOfTheDay.toLowerCase())
       expect(wrapper.text()).toContain(VICTORY_MESSAGE)
     })
 
     test('사용자 입력은 문자만 허용됨', async () => {
-      await playerSubmitsGuess('H3!RT')
+      await playerTypesAndSubmitsGuess('H3!RT')
       expect(wrapper.find<HTMLInputElement>('input[type=text]').element.value).toEqual('HRT')
     })
 
     test('사용자 입력중 문자가 아닌 경우 화면에 출력되지 않음', async () => {
-      await playerSubmitsGuess('1')
-      await playerSubmitsGuess('12')
-      await playerSubmitsGuess('123')
+      await playerTypesAndSubmitsGuess('1')
+      await playerTypesAndSubmitsGuess('12')
+      await playerTypesAndSubmitsGuess('123')
       expect(wrapper.find<HTMLInputElement>('input[type=text]').element.value).toEqual('')
     })
 
@@ -118,47 +126,107 @@ describe('WordleBoard', () => {
     test('최대 입력 횟수를 초과하면 비활성화', async () => {
       const guesses = ['WRONG', 'GUESS', 'HELLO', 'WORLD', 'HAPPY', 'CODER']
       for (const guess of guesses) {
-        await playerSubmitsGuess(guess)
+        await playerTypesAndSubmitsGuess(guess)
       }
       expect(wrapper.find('input[type=text]').attributes('disabled')).not.toBeUndefined()
     })
 
     test('정답이 입력되면 비활성화', async () => {
-      await playerSubmitsGuess(wordOfTheDay)
+      await playerTypesAndSubmitsGuess(wordOfTheDay)
       expect(wrapper.find('input[type=text]').attributes('disabled')).not.toBeUndefined()
     })
-  })
 
-  test('플레이어가 이전에 수행한 모든 입력이 표시되어야 함', async () => {
-    const guesses = ['WRONG', 'GUESS', 'HELLO', 'WORLD', 'HAPPY', 'CODER']
-
-    for (const guess of guesses) {
-      await playerSubmitsGuess(guess)
-    }
-
-    for (const guess of guesses) {
-      expect(wrapper.text()).toContain(guess)
-    }
-  })
-
-  describe(`${MAX_COUNT} 개가 출력되어야 함`, async () => {
-    test(`${MAX_COUNT} guess-views are present at the start of the game`, async () => {
-      expect(wrapper.findAllComponents(GuessView)).toHaveLength(MAX_COUNT)
-    })
-
-    test(`${MAX_COUNT} guess-views are present when the player wins the game`, async () => {
-      await playerSubmitsGuess(wordOfTheDay)
-
-      expect(wrapper.findAllComponents(GuessView)).toHaveLength(MAX_COUNT)
-    })
-
-    test(`${MAX_COUNT} guess-views are present as the player loses the game`, async () => {
+    test('플레이어가 이전에 수행한 모든 입력이 표시되어야 함', async () => {
       const guesses = ['WRONG', 'GUESS', 'HELLO', 'WORLD', 'HAPPY', 'CODER']
 
       for (const guess of guesses) {
-        await playerSubmitsGuess(guess)
+        await playerTypesAndSubmitsGuess(guess)
+      }
+
+      for (const guess of guesses) {
+        expect(wrapper.text()).toContain(guess)
+      }
+    })
+  })
+
+  describe(`${MAX_COUNT} 개가 출력되어야 함`, async () => {
+    test(`시작 시 ${MAX_COUNT} 개의 입력창이 보여야 함.`, async () => {
+      expect(wrapper.findAllComponents(GuessView)).toHaveLength(MAX_COUNT)
+    })
+
+    test(`게임에서 승리하면 ${MAX_COUNT} 개의 입력창이 표시되어야 함.`, async () => {
+      await playerTypesAndSubmitsGuess(wordOfTheDay)
+      expect(wrapper.findAllComponents(GuessView)).toHaveLength(MAX_COUNT)
+    })
+
+    test(`게임에서 패배하면 ${MAX_COUNT} 개의 입력창이 표시되어야 함.`, async () => {
+      const guesses = ['WRONG', 'GUESS', 'HELLO', 'WORLD', 'HAPPY', 'CODER']
+      for (const guess of guesses) {
+        await playerTypesAndSubmitsGuess(guess)
         expect(wrapper.findAllComponents(GuessView)).toHaveLength(MAX_COUNT)
       }
     })
+  })
+
+  describe('사용자에게 힌트/피드백 출력하기', () => {
+    test('사용자가 입력을 완료할 때 까지, 힌트가 표시되지 않음', async () => {
+      expect(
+        wrapper.find('[data-letter-feedback]').exists(),
+        '사용자가 입력하기 전에 피드백이 렌더링됨',
+      ).toBe(false)
+
+      await playerTypesGuess(wordOfTheDay)
+      expect(
+        wrapper.find('[data-letter-feedback]').exists(),
+        '사용자가 입력하기 전에 피드백이 렌더링됨',
+      ).toBe(false)
+
+      await playerPressesEnter()
+      expect(
+        wrapper.find('[data-letter-feedback]').exists(),
+        '사용자가 입력을 완료후에 피드백이 렌더링됨',
+      ).toBe(true)
+    })
+
+    describe.each([
+      {
+        position: 0,
+        expectedFeedback: 'correct',
+        reason: "W는 'WORLD'와 'WRONG'의 첫 글자",
+      },
+      {
+        position: 1,
+        expectedFeedback: 'almost',
+        reason: "R은 두 단어 모두에 존재하지만 'WORLD'의 '2' 위치에 있음",
+      },
+      {
+        position: 2,
+        expectedFeedback: 'almost',
+        reason: "O는 두 단어 모두에 존재하지만 'WORLD'의 '1' 위치에 있음",
+      },
+      {
+        position: 3,
+        expectedFeedback: 'incorrect',
+        reason: "'WORLD'에 N이 존재하지 않음",
+      },
+      {
+        position: 4,
+        expectedFeedback: 'incorrect',
+        reason: "G가 'WORLD'에 존재하지 않음",
+      },
+    ])("오늘의 단어가 'WORLD'이고 플레이어가 'WRONG'을 입력한 경우", ({ position, expectedFeedback, reason }) => {
+        const wordOfTheDay = 'WORLD'
+        const playerGuess = 'WRONG'
+        test(`'${playerGuess[position]}' (index: ${position}) '${expectedFeedback}' '${reason}'`, async () => {
+          wrapper = mount(WordleBoard, { propsData: { wordOfTheDay } })
+          await playerTypesAndSubmitsGuess(playerGuess)
+          const actualFeedback = wrapper
+            .findAll('[data-letter]')
+            .at(position)
+            ?.attributes('data-letter-feedback')
+          expect(actualFeedback).toEqual(expectedFeedback)
+        })
+      },
+    )
   })
 })

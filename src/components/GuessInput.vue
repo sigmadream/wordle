@@ -19,7 +19,6 @@ const formattedGuessInProgress = computed<string>({
       .slice(0, WORD_SIZE)
       .toUpperCase()
       .replace(/[^A-Z]+/gi, '')
-
     triggerRef(formattedGuessInProgress)
   },
 })
@@ -28,7 +27,6 @@ function onSubmit() {
   if (!englishWords.includes(formattedGuessInProgress.value)) {
     return
   }
-
   emit('guess-submitted', formattedGuessInProgress.value)
 }
 </script>

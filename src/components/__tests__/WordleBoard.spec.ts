@@ -110,4 +110,16 @@ describe('WordleBoard', () => {
       expect(document.activeElement).toBe(wrapper.find('input[type=text]').element)
     })
   })
+
+  test('플레이어가 이전에 수행한 모든 입력이 표시되어야 함', async () => {
+    const guesses = ['WRONG', 'GUESS', 'HELLO', 'WORLD', 'HAPPY', 'CODER']
+
+    for (const guess of guesses) {
+      await playerSubmitsGuess(guess)
+    }
+
+    for (const guess of guesses) {
+      expect(wrapper.text()).toContain(guess)
+    }
+  })
 })

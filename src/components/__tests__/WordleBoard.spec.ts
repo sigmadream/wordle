@@ -18,22 +18,19 @@ describe('WordleBoard', () => {
   }
 
   describe('게임 메시지', () => {
-    describe.each([
-      { numberOfGuesses: 0, shouldSeeDefeatMessage: false },
-      { numberOfGuesses: 1, shouldSeeDefeatMessage: false },
-      { numberOfGuesses: 2, shouldSeeDefeatMessage: false },
-      { numberOfGuesses: 3, shouldSeeDefeatMessage: false },
-      { numberOfGuesses: 4, shouldSeeDefeatMessage: false },
-      { numberOfGuesses: 5, shouldSeeDefeatMessage: false },
-      { numberOfGuesses: MAX_COUNT, shouldSeeDefeatMessage: true },
-    ])(
-      '사용자가 잘못된 입력을 하면 패배 메시지가 표시',
-      ({ numberOfGuesses, shouldSeeDefeatMessage }) => {
-        test(`${numberOfGuesses} 입력, ${shouldSeeDefeatMessage ? '' : 'not'}`, async () => {
+    describe.each(
+      Array.from({ length: MAX_COUNT + 1 }, (_, numberOfGuesses) => ({
+        numberOfGuesses,
+        shouldSeeTheDefeatMessage: numberOfGuesses === MAX_COUNT,
+      })),
+    )(
+      `사용자가 잘못된 입력을 하면 패배 메시지가 표시`,
+      ({ numberOfGuesses, shouldSeeTheDefeatMessage }) => {
+        test(`${numberOfGuesses} 입력, ${shouldSeeTheDefeatMessage ? '' : 'not'}`, async () => {
           for (let i = 0; i < numberOfGuesses; i++) {
             await playerSubmitsGuess('WRONG')
           }
-          if (shouldSeeDefeatMessage) {
+          if (shouldSeeTheDefeatMessage) {
             expect(wrapper.text()).toContain(DEFEAT_MESSAGE)
           } else {
             expect(wrapper.text()).not.toContain(DEFEAT_MESSAGE)

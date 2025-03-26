@@ -20,6 +20,10 @@ const isGameOver = computed(
     guessesSubmitted.value.length === MAX_COUNT ||
     guessesSubmitted.value.includes(props.wordOfTheDay),
 )
+const countOfEmptyGuesses = computed(() => {
+  const guessesRemaining = MAX_COUNT - guessesSubmitted.value.length
+  return isGameOver.value ? guessesRemaining : guessesRemaining - 1
+})
 </script>
 
 <template>
@@ -29,7 +33,15 @@ const isGameOver = computed(
         <guess-view :guess="guess" />
       </li>
     </ul>
-    <guess-input @guess-submitted="(guess) => guessesSubmitted.push(guess)" />
+    <li>
+      <guess-input
+        :disabled="isGameOver"
+        @guess-submitted="(guess) => guessesSubmitted.push(guess)"
+      />
+    </li>
+    <li v-for="i in countOfEmptyGuesses" :key="`remaining-guess-${i}`">
+      <guess-view guess="" />
+    </li>
     <p
       class="end-of-game-message"
       v-if="isGameOver"

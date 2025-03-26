@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import WordleBoard from '@/components/WordleBoard.vue'
 import { DEFEAT_MESSAGE, MAX_COUNT, VICTORY_MESSAGE, WORD_SIZE } from '@/settings'
-import { beforeEach, expect } from 'vitest'
+import GuessView from '@/components/GuessView.vue'
 
 describe('WordleBoard', () => {
   const wordOfTheDay = 'TESTS'
@@ -114,6 +114,19 @@ describe('WordleBoard', () => {
       await wrapper.find('input[type=text]').trigger('blur')
       expect(document.activeElement).toBe(wrapper.find('input[type=text]').element)
     })
+
+    test('최대 입력 횟수를 초과하면 비활성화', async () => {
+      const guesses = ['WRONG', 'GUESS', 'HELLO', 'WORLD', 'HAPPY', 'CODER']
+      for (const guess of guesses) {
+        await playerSubmitsGuess(guess)
+      }
+      expect(wrapper.find('input[type=text]').attributes('disabled')).not.toBeUndefined()
+    })
+
+    test('정답이 입력되면 비활성화', async () => {
+      await playerSubmitsGuess(wordOfTheDay)
+      expect(wrapper.find('input[type=text]').attributes('disabled')).not.toBeUndefined()
+    })
   })
 
   test('플레이어가 이전에 수행한 모든 입력이 표시되어야 함', async () => {
@@ -126,5 +139,26 @@ describe('WordleBoard', () => {
     for (const guess of guesses) {
       expect(wrapper.text()).toContain(guess)
     }
+  })
+
+  describe(`${MAX_COUNT} 개가 출력되어야 함`, async () => {
+    test(`${MAX_COUNT} guess-views are present at the start of the game`, async () => {
+      expect(wrapper.findAllComponents(GuessView)).toHaveLength(MAX_COUNT)
+    })
+
+    test(`${MAX_COUNT} guess-views are present when the player wins the game`, async () => {
+      await playerSubmitsGuess(wordOfTheDay)
+
+      expect(wrapper.findAllComponents(GuessView)).toHaveLength(MAX_COUNT)
+    })
+
+    test(`${MAX_COUNT} guess-views are present as the player loses the game`, async () => {
+      const guesses = ['WRONG', 'GUESS', 'HELLO', 'WORLD', 'HAPPY', 'CODER']
+
+      for (const guess of guesses) {
+        await playerSubmitsGuess(guess)
+        expect(wrapper.findAllComponents(GuessView)).toHaveLength(MAX_COUNT)
+      }
+    })
   })
 })

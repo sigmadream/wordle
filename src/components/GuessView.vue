@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { WORD_SIZE } from '@/settings.ts'
-
 defineProps<{ guess: string }>()
 </script>
 
@@ -17,6 +16,11 @@ defineProps<{ guess: string }>()
 </template>
 
 <style scoped>
+ul {
+  margin: 0;
+  padding: 0;
+}
+
 .word {
   list-style: none;
   padding: 0;

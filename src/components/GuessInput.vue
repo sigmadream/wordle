@@ -2,6 +2,7 @@
 import { WORD_SIZE } from '@/settings'
 import englishWords from '@/englishWords.json'
 import { computed, ref, triggerRef } from 'vue'
+import GuessView from '@/components/GuessView.vue'
 
 const guessInProgress = ref<string | null>(null)
 const emit = defineEmits<{
@@ -32,6 +33,7 @@ function onSubmit() {
 </script>
 
 <template>
+  <guess-view :guess="formattedGuessInProgress" />
   <input
     v-model="formattedGuessInProgress"
     :maxlength="WORD_SIZE"

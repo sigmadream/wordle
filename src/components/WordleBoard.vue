@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { DEFEAT_MESSAGE, MAX_COUNT, VICTORY_MESSAGE } from '@/settings'
-import englishWords from '@/englishWords.json'
 import { computed, ref } from 'vue'
+import englishWords from '@/englishWords.json'
 import GuessInput from '@/components/GuessInput.vue'
 import GuessView from '@/components/GuessView.vue'
 
@@ -51,6 +51,16 @@ main {
   animation: end-of-game-message-animation 700ms forwards;
   white-space: nowrap;
   text-align: center;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 0.25rem;
 }
 
 @keyframes end-of-game-message-animation {

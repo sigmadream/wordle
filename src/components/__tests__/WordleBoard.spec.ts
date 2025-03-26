@@ -71,6 +71,11 @@ describe('WordleBoard', () => {
   })
 
   describe('사용자 입력', () => {
+    test('입력 후 초기화', async () => {
+      await playerSubmitsGuess('WRONG')
+      expect(wrapper.find<HTMLInputElement>('input[type=text]').element.value).toEqual('')
+    })
+
     test(`사용자 입력은 ${WORD_SIZE} 글자를 넘지 못 함`, async () => {
       await playerSubmitsGuess(wordOfTheDay + 'EXTRA')
       expect(wrapper.text()).toContain(VICTORY_MESSAGE)

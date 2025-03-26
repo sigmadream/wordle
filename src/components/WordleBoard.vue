@@ -30,21 +30,22 @@ const countOfEmptyGuesses = computed(() => {
   <main>
     <ul>
       <li v-for="(guess, index) in guessesSubmitted" :key="`${index}-${guess}`">
-        <guess-view :guess="guess" />
+        <guess-view :answer="wordOfTheDay" :guess="guess" />
+      </li>
+      <li>
+        <guess-input
+          :disabled="isGameOver"
+          @guess-submitted="(guess) => guessesSubmitted.push(guess)"
+        />
+      </li>
+      <li v-for="i in countOfEmptyGuesses" :key="`remaining-guess-${i}`">
+        <guess-view guess="" />
       </li>
     </ul>
-    <li>
-      <guess-input
-        :disabled="isGameOver"
-        @guess-submitted="(guess) => guessesSubmitted.push(guess)"
-      />
-    </li>
-    <li v-for="i in countOfEmptyGuesses" :key="`remaining-guess-${i}`">
-      <guess-view guess="" />
-    </li>
+
     <p
-      class="end-of-game-message"
       v-if="isGameOver"
+      class="end-of-game-message"
       v-text="guessesSubmitted.includes(wordOfTheDay) ? VICTORY_MESSAGE : DEFEAT_MESSAGE"
     />
   </main>

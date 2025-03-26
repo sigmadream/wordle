@@ -47,10 +47,10 @@ function onSubmit() {
   <input
     v-model="formattedGuessInProgress"
     :maxlength="WORD_SIZE"
-    type="text"
-    autofocus
     :disabled="disabled"
+    type="text"
     aria-label="오늘의 단어 맞추기!"
+    autofocus
     @blur="({ target }) => (target as HTMLInputElement).focus()"
     @keydown.enter="onSubmit"
   />

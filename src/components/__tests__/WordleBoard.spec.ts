@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import WordleBoard from '@/components/WordleBoard.vue'
-import { DEFEAT_MESSAGE, VICTORY_MESSAGE, WORD_SIZE } from '@/settings'
+import { DEFEAT_MESSAGE, MAX_COUNT, VICTORY_MESSAGE, WORD_SIZE } from '@/settings'
 import { beforeEach, expect } from 'vitest'
 
 describe('WordleBoard', () => {
@@ -25,7 +25,7 @@ describe('WordleBoard', () => {
       { numberOfGuesses: 3, shouldSeeDefeatMessage: false },
       { numberOfGuesses: 4, shouldSeeDefeatMessage: false },
       { numberOfGuesses: 5, shouldSeeDefeatMessage: false },
-      { numberOfGuesses: 6, shouldSeeDefeatMessage: true },
+      { numberOfGuesses: MAX_COUNT, shouldSeeDefeatMessage: true },
     ])(
       '사용자가 잘못된 입력을 하면 패배 메시지가 표시',
       ({ numberOfGuesses, shouldSeeDefeatMessage }) => {

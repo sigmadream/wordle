@@ -14,7 +14,6 @@ const formattedGuessInProgress = computed<string>({
   },
   set(rawValue: string) {
     guessInProgress.value = null
-
     guessInProgress.value = rawValue
       .slice(0, WORD_SIZE)
       .toUpperCase()

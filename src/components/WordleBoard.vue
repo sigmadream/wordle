@@ -7,19 +7,21 @@ import GuessInput from '@/components/GuessInput.vue'
 defineProps({
   wordOfTheDay: {
     type: String,
+    required: true,
     validator: (wordGiven: string) => englishWords.includes(wordGiven),
   },
 })
-const guessSubmitted = ref('')
+
+const guessesSubmitted = ref<string[]>([])
 </script>
 
 <template>
   <main>
-    <guess-input @guess-submitted="(guess) => (guessSubmitted = guess)" />
+    <guess-input @guess-submitted="(guess) => guessesSubmitted.push(guess)" />
     <p
       class="end-of-game-message"
-      v-if="guessSubmitted.length > 0"
-      v-text="guessSubmitted === wordOfTheDay ? VICTORY_MESSAGE : DEFEAT_MESSAGE"
+      v-if="guessesSubmitted.length === 6 || guessesSubmitted.includes(wordOfTheDay)"
+      v-text="guessesSubmitted.includes(wordOfTheDay) ? VICTORY_MESSAGE : DEFEAT_MESSAGE"
     />
   </main>
 </template>

@@ -214,7 +214,9 @@ describe('WordleBoard', () => {
         expectedFeedback: 'incorrect',
         reason: "G가 'WORLD'에 존재하지 않음",
       },
-    ])("오늘의 단어가 'WORLD'이고 플레이어가 'WRONG'을 입력한 경우", ({ position, expectedFeedback, reason }) => {
+    ])(
+      "오늘의 단어가 'WORLD'이고 플레이어가 'WRONG'을 입력한 경우",
+      ({ position, expectedFeedback, reason }) => {
         const wordOfTheDay = 'WORLD'
         const playerGuess = 'WRONG'
         test(`'${playerGuess[position]}' (index: ${position}) '${expectedFeedback}' '${reason}'`, async () => {

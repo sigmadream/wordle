@@ -2,6 +2,9 @@
   "extends": "./tsconfig.app.json",
   "include": [
     "src/**/__tests__/*",
+    "src/**/*.vue",
+    "src/**/*.ts",
+    "src/**/*.json",
     "env.d.ts"
   ],
   "exclude": [],

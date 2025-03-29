@@ -47,10 +47,10 @@ ul {
 }
 
 .letter {
-  --front-color: hsl(0, 0%, 99%);
-  --back-color: hsl(0, 0%, 70%);
+  --front-color: hsl(0, 0%, 100%);
+  --back-color: hsl(0, 0%, 85%);
   background-color: var(--front-color);
-  border: 1px solid hsl(0, 0%, 70%);
+  border: 2px solid hsl(0, 0%, 85%);
   width: 5rem;
   height: 5rem;
   display: flex;
@@ -75,15 +75,15 @@ li:not([data-letter=' ']) {
 }
 
 [data-letter-feedback='correct'] {
-  --back-color: hsl(120, 25%, 65%);
+  --back-color: hsl(142, 76%, 36%);
 }
 
 [data-letter-feedback='almost'] {
-  --back-color: hsl(40, 65%, 48%);
+  --back-color: hsl(48, 96%, 53%);
 }
 
 [data-letter-feedback='incorrect'] {
-  --back-color: hsl(0, 0%, 70%);
+  --back-color: hsl(0, 0%, 85%);
 }
 
 $maxWordSize: 5;

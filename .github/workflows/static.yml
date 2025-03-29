@@ -38,7 +38,7 @@ jobs:
           node-version: 22
           # cache: 'npm'
       - run: npm ci --legacy-peer-deps
-      - run: npm run build-only
+      - run: npm run build
         env:
           CI: false
       - name: Upload artifact

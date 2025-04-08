@@ -15,5 +15,5 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     },
   },
-  base: '/wordle-vue3-tdd/',
+  base: '/vue3-wordle-tdd/',
 })

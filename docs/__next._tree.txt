@@ -1,0 +1,4 @@
+:HL["/wordle/_next/static/chunks/2a6jecdgywfme.css","style"]
+:HL["/wordle/_next/static/chunks/1_6xms0zf8g1v.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"dfFrgyDZtnRNEOVmLPVUq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,0 +1,128 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 0 1rem 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 2.25rem;
+  letter-spacing: 0.2rem;
+  color: hsl(0, 0%, 15%);
+}
+
+.subtitle {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+  color: hsl(0, 0%, 40%);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: hsl(0, 0%, 30%);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legendSwatch {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 3px;
+  display: inline-block;
+  border: 1px solid hsl(0, 0%, 75%);
+}
+
+.swatchCorrect {
+  background-color: hsl(142, 76%, 36%);
+  border-color: hsl(142, 76%, 32%);
+}
+
+.swatchAlmost {
+  background-color: hsl(48, 96%, 53%);
+  border-color: hsl(48, 85%, 45%);
+}
+
+.swatchIncorrect {
+  background-color: hsl(0, 0%, 85%);
+  border-color: hsl(0, 0%, 75%);
+}
+
+.hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  color: hsl(0, 0%, 50%);
+  text-align: center;
+}
+
+.endOfGameMessage {
+  font-size: 3rem;
+  animation: end-of-game-message-animation 700ms forwards;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.answerMessage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-size: 2rem;
+  z-index: 1000;
+  animation: fade-in-out 2s forwards;
+}
+
+.boardList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.boardItem {
+  margin-bottom: 0.25rem;
+}
+
+@keyframes end-of-game-message-animation {
+  0% {
+    opacity: 0;
+    transform: rotateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(2rem);
+  }
+}
+
+@keyframes fade-in-out {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
